@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HelpDesk | Suporte técnico</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header><nav><a class="brand" href="{{ url_for('dashboard') }}">HelpDesk <small>TI</small></a><a href="{{ url_for('listar') }}">Chamados</a><a class="button" href="{{ url_for('novo') }}">+ Novo chamado</a></nav></header>
+<main>
+{% for mensagem in get_flashed_messages() %}<p class="notice" role="status">{{ mensagem }}</p>{% endfor %}
+{% block content %}{% endblock %}
+</main>
+<footer>Projeto didático · Python Pro · Prof. Érico Borgonove</footer>
+</body>
+</html>
