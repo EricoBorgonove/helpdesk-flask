@@ -1,0 +1,8 @@
+# Versionar somente os templates HTML e a folha de estilo do HelpDesk.
+*
+!/.gitignore
+!/templates/
+!/templates/*.html
+!/static/
+!/static/css/
+!/static/css/*.css
