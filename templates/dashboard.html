@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Painel de suporte</h1><p>Visão geral dos atendimentos técnicos.</p>
+<section class="cards">
+{% for status, quantidade in contagem.items() %}
+<a class="card" href="{{ url_for('listar', status=status) }}"><span>{{ status }}</span><strong>{{ quantidade }}</strong></a>
+{% endfor %}
+</section>
+<h2>Chamados recentes</h2>
+{% include 'tabela.html' %}
+{% endblock %}
