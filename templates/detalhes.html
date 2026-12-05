@@ -1,8 +1,33 @@
 {% extends 'base.html' %}
+
 {% block content %}
-<h1>#{{ chamado.id }} — {{ chamado.titulo }}</h1>
-<section class="panel"><p><b>Solicitante:</b> {{ chamado.solicitante }}</p><p><b>Categoria:</b> {{ chamado.categoria.nome }}</p><p><b>Prioridade:</b> {{ chamado.prioridade }}</p><p><b>Abertura:</b> {{ chamado.data_abertura.strftime('%d/%m/%Y') }}</p><p><b>Descrição:</b></p><p class="description">{{ chamado.descricao }}</p>
-<form method="post" action="{{ url_for('alterar_status', id=chamado.id) }}" class="filter"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label for="status">Status</label><select id="status" name="status">{% for s in opcoes %}<option {% if chamado.status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select><button>Atualizar</button></form>
-<div class="actions"><a class="button" href="{{ url_for('editar', id=chamado.id) }}">Editar</a><form method="post" action="{{ url_for('excluir', id=chamado.id) }}" onsubmit="return confirm('Excluir este chamado?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="danger">Excluir</button></form></div>
-</section>
+  <h1>#{{ chamado.id }} — {{ chamado.titulo }}</h1>
+
+  <section class="panel">
+    <p><b>Solicitante:</b> {{ chamado.solicitante }}</p>
+    <p><b>Categoria:</b> {{ chamado.categoria.nome }}</p>
+    <p><b>Prioridade:</b> {{ chamado.prioridade }}</p>
+    <p><b>Abertura:</b> {{ chamado.data_abertura.strftime('%d/%m/%Y') }}</p>
+    <p><b>Descrição:</b></p>
+    <p class="description">{{ chamado.descricao }}</p>
+
+    <form method="post" action="{{ url_for('alterar_status', id=chamado.id) }}" class="filter">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label for="status">Status</label>
+      <select id="status" name="status">
+        {% for s in opcoes %}
+          <option {% if chamado.status == s %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+      </select>
+      <button>Atualizar</button>
+    </form>
+
+    <div class="actions">
+      <a class="button" href="{{ url_for('editar', id=chamado.id) }}">Editar</a>
+      <form method="post" action="{{ url_for('excluir', id=chamado.id) }}" onsubmit="return confirm('Excluir este chamado?')">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="danger">Excluir</button>
+      </form>
+    </div>
+  </section>
 {% endblock %}
